@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Discount Calculator</title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="slick/slick.css">
     <link rel="stylesheet" href="slick/slick-theme.css">
@@ -73,7 +73,7 @@
     <div class="container">
         <div class="row">
             <div class="col-12">
-                <h1 class="text-white text-center">Our test update</h1>
+                <h2 class="text-center mt-4">Gallery</h2>
             </div>
         </div>
     </div>
@@ -135,6 +135,19 @@
 
             var disocunt_type = $("#disocunt_type").val();
 
+            if (isNaN(total_amount) || isNaN(discount_amount) || total_amount < 0 || discount_amount < 0) {
+                alert("Please enter valid non-negative amounts.");
+                return;
+            }
+            if (disocunt_type != "parcent" && disocunt_type != "flat") {
+                alert("Please select a discount type.");
+                return;
+            }
+            if (disocunt_type == "parcent" && discount_amount > 100) {
+                alert("Percentage discount cannot exceed 100%.");
+                return;
+            }
+
             if (disocunt_type == "parcent") {
                 var total_discount = (total_amount * discount_amount) / 100;
                 var total2 = total_amount - (total_amount * discount_amount / 100);
@@ -142,7 +155,7 @@
                 $("#total").val(total2);
 
             } else if (disocunt_type == "flat") {
-                var total = total_amount - discount_amount;
+                var total = Math.max(0, total_amount - discount_amount);
                 $("#total").val(total);
             }
         })
